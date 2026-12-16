@@ -1,1 +1,3 @@
 User-agent: *
+Allow: /
+Sitemap: https://salmanamn.github.io/sitemap.xml
