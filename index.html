@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111" />
+    <meta name="color-scheme" content="dark light" />
+    <style>
+      @layer theme, base, components, layout;
+      @layer theme {
+        :root {
+          --black: oklch(0% 0 0);
+          --white: oklch(100% 0 0);
+          --bezierFastoutSlowin: cubic-bezier(0.4, 0, 0.2, 1);
+          --durationXS: 200ms;
+          --durationS: 300ms;
+          --durationM: 400ms;
+          --durationL: 600ms;
+          --durationXL: 800ms;
+          --systemFontStack:
+            system-ui, -apple-system, BlinkMacSystemFont, San Francisco, Roboto,
+            Segoe UI, Ubuntu, Helvetica Neue, sans-serif;
+          --fontStack: Gotham, var(--systemFontStack);
+          --monoFontStack:
+            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+            Liberation Mono, Courier New, monospace;
+          --japaneseFontStack:
+            IPA Gothic, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro,
+            Hiragino Sans, Osaka, メイリオ, Meiryo, Segoe UI, sans-serif;
+          --fontWeightRegular: 400;
+          --fontWeightMedium: 500;
+          --fontWeightBold: 700;
+          --fontSizeH0: 8.75rem;
+          --fontSizeH1: 6.25rem;
+          --fontSizeH2: 3.625rem;
+          --fontSizeH3: 2.375rem;
+          --fontSizeH4: 1.75rem;
+          --fontSizeH5: 1.5rem;
+          --fontSizeBodyXL: 1.375rem;
+          --fontSizeBodyL: 1.25rem;
+          --fontSizeBodyM: 1.125rem;
+          --fontSizeBodyS: 1rem;
+          --fontSizeBodyXS: 0.875rem;
+          --lineHeightTitle: 1.1;
+          --lineHeightBody: 1.6;
+          --maxWidthS: 540px;
+          --maxWidthM: 720px;
+          --maxWidthL: 1096px;
+          --maxWidthXL: 1680px;
+          --spaceOuter: 64px;
+          --spaceXS: 4px;
+          --spaceS: 8px;
+          --spaceM: 16px;
+          --spaceL: 24px;
+          --spaceXL: 32px;
+          --space2XL: 48px;
+          --space3XL: 64px;
+          --space4XL: 96px;
+          --space5XL: 128px;
+          --zIndex0: 0;
+          --zIndex1: 4;
+          --zIndex2: 8;
+          --zIndex3: 16;
+          --zIndex4: 32;
+          --zIndex5: 64;
+        }
+        @media (max-width: 2080px) {
+          :root {
+            --fontSizeH0: 7.5rem;
+            --fontSizeH1: 5rem;
+          }
+        }
+        @media (max-width: 1680px) {
+          :root {
+            --maxWidthS: 480px;
+            --maxWidthM: 640px;
+            --maxWidthL: 1000px;
+            --maxWidthXL: 1100px;
+            --spaceOuter: 48px;
+            --fontSizeH0: 6.25rem;
+            --fontSizeH1: 4.375rem;
+            --fontSizeH2: 3.125rem;
+            --fontSizeH3: 2.25rem;
+            --fontSizeH4: 1.625rem;
+            --fontSizeH5: 1.375rem;
+          }
+        }
+        @media (max-width: 1040px) {
+          :root {
+            --fontSizeH0: 5rem;
+            --fontSizeH1: 3.75rem;
+            --fontSizeH2: 3rem;
+            --fontSizeH3: 2rem;
+            --fontSizeH4: 1.5rem;
+            --fontSizeH5: 1.25rem;
+          }
+        }
+        @media (max-width: 696px) {
+          :root {
+            --spaceOuter: 24px;
+            --fontSizeH0: 3.5rem;
+            --fontSizeH1: 2.5rem;
+            --fontSizeH2: 2.125rem;
+            --fontSizeH3: 1.75rem;
+            --fontSizeH4: 1.375rem;
+            --fontSizeH5: 1.125rem;
+            --fontSizeBodyL: 1.0625rem;
+            --fontSizeBodyM: 1rem;
+            --fontSizeBodyS: 0.875rem;
+          }
+        }
+        @media (max-width: 400px) {
+          :root {
+            --spaceOuter: 16px;
+            --fontSizeH0: 2.625rem;
+            --fontSizeH1: 2.375rem;
+            --fontSizeH2: 1.75rem;
+            --fontSizeH3: 1.5rem;
+            --fontSizeH4: 1.25rem;
+          }
+        }
+        [data-theme="dark"] {
+          --background: oklch(17.76% 0 0);
+          --backgroundLight: oklch(21.78% 0 0);
+          --primary: oklch(84.42% 0.19 202.24);
+          --accent: oklch(84.42% 0.19 202.24);
+          --error: oklch(65.91% 0.249 13.76);
+          --text: var(--white);
+          --textTitle: var(--text);
+          --textBody: color-mix(in lab, var(--text) 80%, transparent);
+          --textLight: color-mix(in lab, var(--text) 60%, transparent);
+        }
+        [data-theme="light"] {
+          --background: oklch(96.12% 0 0);
+          --backgroundLight: var(--white);
+          --primary: var(--black);
+          --accent: oklch(84.42% 0.19 202.24);
+          --error: oklch(63.17% 0.259 25.41);
+          --text: var(--black);
+          --textTitle: color-mix(in lab, var(--text) 90%, transparent);
+          --textBody: color-mix(in lab, var(--text) 75%, transparent);
+          --textLight: color-mix(in lab, var(--text) 55%, transparent);
+        }
+        @font-face {
+          font-family: Gotham;
+          font-weight: 400;
+          src: url(./assets/gotham-book-Bnaws0Ef.woff2)
+            format("woff2");
+          font-display: block;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: Gotham;
+          font-weight: 400;
+          src: url(./assets/gotham-book-italic-Bm2IEtSK.woff2)
+            format("woff2");
+          font-display: block;
+          font-style: italic;
+        }
+        @font-face {
+          font-family: Gotham;
+          font-weight: 500;
+          src: url(./assets/gotham-medium-0VT3RO8I.woff2)
+            format("woff2");
+          font-display: block;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: Gotham;
+          font-weight: 500;
+          src: url(./assets/gotham-medium-italic-Dok430ou.woff2)
+            format("woff2");
+          font-display: block;
+          font-style: italic;
+        }
+        @font-face {
+          font-family: Gotham;
+          font-weight: 700;
+          src: url(./assets/gotham-bold-D1kvQ7KV.woff2)
+            format("woff2");
+          font-display: block;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: Gotham;
+          font-weight: 700;
+          src: url(./assets/gotham-bold-italic-C_msAlmW.woff2)
+            format("woff2");
+          font-display: block;
+          font-style: italic;
+        }
+        @font-face {
+          font-family: IPA Gothic;
+          font-weight: 400;
+          src: url(./assets/ipa-gothic-DimHCOud.woff2)
+            format("woff2");
+          font-display: swap;
+          font-style: normal;
+        }
+      }
+    </style>
+    <title>Hamish Williams | Designer + Developer</title>
+    <meta
+      name="description"
+      content="Design portfolio of Hamish Williams — a product designer working on web &amp; mobile apps with a focus on motion, experience design, and accessibility."
+    />
+    <meta name="author" content="Hamish Williams" />
+    <meta property="og:image" content="https://hamishw.com/social-image.png" />
+    <meta property="og:image:alt" content="Banner for the site" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+    <meta
+      property="og:title"
+      content="Hamish Williams | Designer + Developer"
+    />
+    <meta property="og:site_name" content="Hamish Williams" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hamishw.com" />
+    <meta
+      property="og:description"
+      content="Design portfolio of Hamish Williams — a product designer working on web &amp; mobile apps with a focus on motion, experience design, and accessibility."
+    />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:description"
+      content="Design portfolio of Hamish Williams — a product designer working on web &amp; mobile apps with a focus on motion, experience design, and accessibility."
+    />
+    <meta
+      property="twitter:title"
+      content="Hamish Williams | Designer + Developer"
+    />
+    <meta property="twitter:site" content="https://hamishw.com" />
+    <meta property="twitter:creator" />
+    <meta
+      property="twitter:image"
+      content="https://hamishw.com/social-image.png"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/heading-DxmoR0-i.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/image-CQFqa4Pm.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/visually-hidden-DZKbrLgw.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/decoder-text-DSqD8fOZ.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/error-CmEnn51Q.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/root-3CgR45Fi.css"
+    />
+    <link
+      rel="preload"
+      href="./assets/gotham-medium-0VT3RO8I.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="./assets/gotham-book-Bnaws0Ef.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./favicon.ico" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link
+      rel="shortcut_icon"
+      href="./shortcut.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="apple-touch-icon" href="./icon-256.png" sizes="256x256" />
+    <link rel="author" href="./humans.txt" type="text/plain" />
+    <link
+      rel="stylesheet"
+      href="./assets/meta-CUrllC_C.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/divider-CJ0zz9kw.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/route-B0j0lWmR.css"
+    />
+    <link
+      rel="prefetch"
+      href="./draco/draco_wasm_wrapper.js"
+      as="script"
+      type="text/javascript"
+      importance="low"
+    />
+    <link
+      rel="prefetch"
+      href="./draco/draco_decoder.wasm"
+      as="fetch"
+      type="application/wasm"
+      importance="low"
+    />
+    <link rel="canonical" href="https://hamishw.com" />
+    <link rel="stylesheet" href="/portfolio-templates/profile-boot.css" />
+    <link rel="stylesheet" href="./motion-redesign.css?v=1" />
+  <script>window.gitskinsProfile={"bio":"Salman Nomani builds secure AI platforms, intelligent agents, and automated cloud infrastructure with Python, Terraform, and Azure.","name":"Salman Nomani","streak":{"current":1,"longest":24,"totalDays":79},"company":null,"gitskins":{"goal":"get-hired","tone":"premium","content":{"cta":"Discuss Engineering Roles","role":"AI Systems and Cloud Platform Engineer","skills":["Python","HCL","Shell","Open Policy Agent","Dockerfile","JavaScript"],"longBio":"Specializing in cloud architecture and applied AI systems. Builds isolated multi-tenant Kubernetes platforms with fail-closed security, event-driven retrieval agents, and automated Azure landing zones governed by policy-as-code.","headline":"Engineering secure cloud architectures, multi-tenant AI platforms, and intelligent agents.","projects":[{"url":"https://github.com/salmanamn/secure-ai-platform","forks":0,"stars":0,"title":"Multi-Tenant Secure AI Platform on AKS","summary":"AKS platform running three isolated AI workloads with fail-closed Gatekeeper admission, Cilium FQDN egress, private endpoints, and tenant Key Vaults.","language":"Python","repoName":"secure-ai-platform"},{"url":"https://github.com/salmanamn/secure-landing-zone","forks":0,"stars":0,"title":"Automated Azure Landing Zone as Code","summary":"Secure Azure foundation using Terraform, OIDC authentication, least-privilege ABAC delegation, CMK encryption, and policy checks via Checkov and Conftest.","language":"HCL","repoName":"secure-landing-zone"},{"url":"https://github.com/salmanamn/ticket-triage-agent","forks":0,"stars":0,"title":"Event-Driven Support Ticket Triage Agent","summary":"Automated triage pipeline connecting Azure Service Bus, Functions, LLM-based RAG, Cosmos DB, and Event Grid for intelligent email routing.","language":"Python","repoName":"ticket-triage-agent"},{"url":"https://github.com/salmanamn/multimodal-catalog-search","forks":0,"stars":0,"title":"Multimodal Product Catalog Search","summary":"Text and image search over a product catalog with SigLIP 2 and Qdrant. Runs locally; the Azure design is planned, not deployed.","language":"Python","repoName":"multimodal-catalog-search"},{"url":"https://github.com/salmanamn/arabic-voice-assistant","forks":0,"stars":0,"title":"Containerized Arabic Voice Assistant","summary":"End-to-end Arabic voice assistant utilizing faster-whisper, an LLM, and Piper, packaged for deployment from local environments to Kubernetes.","language":"Python","repoName":"arabic-voice-assistant"},{"url":"https://github.com/salmanamn/meeting-summarizer","forks":0,"stars":0,"title":"Automated Meeting Summarization Pipeline","summary":"Processes meeting audio into decisions, action items, and open questions via Azure Blob Storage, Functions, Whisper, Azure Speech, LLMs, and Cosmos DB.","language":"Python","repoName":"meeting-summarizer"},{"url":"https://github.com/salmanamn/kql-threat-detection-lab","forks":0,"stars":0,"title":"KQL Threat Detection Lab for Azure","summary":"Threat detections for Azure landing zones using Kusto emulator tests, MITRE framework mapping, and automated Microsoft Sentinel rules.","language":"Shell","repoName":"kql-threat-detection-lab"}],"shortBio":"Salman Nomani builds secure AI platforms, intelligent agents, and automated cloud infrastructure with Python, Terraform, and Azure."}},"location":null,"avatarUrl":"https://avatars.githubusercontent.com/u/101172597?v=4","followers":2,"following":2,"languages":[{"name":"Python","color":"#3572A5","percentage":63},{"name":"HCL","color":"#844FBA","percentage":12},{"name":"JavaScript","color":"#f1e05a","percentage":11},{"name":"Shell","color":"#89e051","percentage":6},{"name":"Open Policy Agent","color":"#7d9199","percentage":5},{"name":"Dockerfile","color":"#384d54","percentage":1},{"name":"Go Template","color":"#00ADD8","percentage":1},{"name":"CSS","color":"#663399","percentage":1}],"totalRepos":12,"totalStars":0,"websiteUrl":null,"pinnedRepos":[{"name":"secure-ai-platform","description":"AKS platform running three isolated AI workloads with fail-closed Gatekeeper admission, Cilium FQDN egress, private endpoints, and tenant Key Vaults.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/secure-ai-platform"},{"name":"secure-landing-zone","description":"Secure Azure foundation using Terraform, OIDC authentication, least-privilege ABAC delegation, CMK encryption, and policy checks via Checkov and Conftest.","stars":0,"forks":0,"language":"HCL","url":"https://github.com/salmanamn/secure-landing-zone"},{"name":"ticket-triage-agent","description":"Automated triage pipeline connecting Azure Service Bus, Functions, LLM-based RAG, Cosmos DB, and Event Grid for intelligent email routing.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/ticket-triage-agent"},{"name":"multimodal-catalog-search","description":"Text and image search over a product catalog with SigLIP 2 and Qdrant. Runs locally; the Azure design is planned, not deployed.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/multimodal-catalog-search"},{"name":"arabic-voice-assistant","description":"End-to-end Arabic voice assistant utilizing faster-whisper, an LLM, and Piper, packaged for deployment from local environments to Kubernetes.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/arabic-voice-assistant"},{"name":"meeting-summarizer","description":"Processes meeting audio into decisions, action items, and open questions via Azure Blob Storage, Functions, Whisper, Azure Speech, LLMs, and Cosmos DB.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/meeting-summarizer"},{"name":"kql-threat-detection-lab","description":"Threat detections for Azure landing zones using Kusto emulator tests, MITRE framework mapping, and automated Microsoft Sentinel rules.","stars":0,"forks":0,"language":"Shell","url":"https://github.com/salmanamn/kql-threat-detection-lab"}],"featuredRepos":[{"name":"secure-ai-platform","description":"AKS platform running three isolated AI workloads with fail-closed Gatekeeper admission, Cilium FQDN egress, private endpoints, and tenant Key Vaults.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/secure-ai-platform"},{"name":"secure-landing-zone","description":"Secure Azure foundation using Terraform, OIDC authentication, least-privilege ABAC delegation, CMK encryption, and policy checks via Checkov and Conftest.","stars":0,"forks":0,"language":"HCL","url":"https://github.com/salmanamn/secure-landing-zone"},{"name":"ticket-triage-agent","description":"Automated triage pipeline connecting Azure Service Bus, Functions, LLM-based RAG, Cosmos DB, and Event Grid for intelligent email routing.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/ticket-triage-agent"},{"name":"multimodal-catalog-search","description":"Text and image search over a product catalog with SigLIP 2 and Qdrant. Runs locally; the Azure design is planned, not deployed.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/multimodal-catalog-search"},{"name":"arabic-voice-assistant","description":"End-to-end Arabic voice assistant utilizing faster-whisper, an LLM, and Piper, packaged for deployment from local environments to Kubernetes.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/arabic-voice-assistant"},{"name":"meeting-summarizer","description":"Processes meeting audio into decisions, action items, and open questions via Azure Blob Storage, Functions, Whisper, Azure Speech, LLMs, and Cosmos DB.","stars":0,"forks":0,"language":"Python","url":"https://github.com/salmanamn/meeting-summarizer"},{"name":"kql-threat-detection-lab","description":"Threat detections for Azure landing zones using Kusto emulator tests, MITRE framework mapping, and automated Microsoft Sentinel rules.","stars":0,"forks":0,"language":"Shell","url":"https://github.com/salmanamn/kql-threat-detection-lab"}],"twitterUsername":null,"totalContributions":448,"contributionCalendar":{"weeks":[{"contributionDays":[{"date":"2025-12-14","contributionCount":0},{"date":"2025-12-15","contributionCount":0},{"date":"2025-12-16","contributionCount":0},{"date":"2025-12-17","contributionCount":0},{"date":"2025-12-18","contributionCount":1},{"date":"2025-12-19","contributionCount":4},{"date":"2025-12-20","contributionCount":0}]},{"contributionDays":[{"date":"2025-12-21","contributionCount":0},{"date":"2025-12-22","contributionCount":0},{"date":"2025-12-23","contributionCount":0},{"date":"2025-12-24","contributionCount":2},{"date":"2025-12-25","contributionCount":3},{"date":"2025-12-26","contributionCount":0},{"date":"2025-12-27","contributionCount":0}]},{"contributionDays":[{"date":"2025-12-28","contributionCount":0},{"date":"2025-12-29","contributionCount":0},{"date":"2025-12-30","contributionCount":0},{"date":"2025-12-31","contributionCount":1},{"date":"2026-01-01","contributionCount":0},{"date":"2026-01-02","contributionCount":1},{"date":"2026-01-03","contributionCount":1}]},{"contributionDays":[{"date":"2026-01-04","contributionCount":1},{"date":"2026-01-05","contributionCount":1},{"date":"2026-01-06","contributionCount":0},{"date":"2026-01-07","contributionCount":0},{"date":"2026-01-08","contributionCount":0},{"date":"2026-01-09","contributionCount":0},{"date":"2026-01-10","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-11","contributionCount":0},{"date":"2026-01-12","contributionCount":0},{"date":"2026-01-13","contributionCount":0},{"date":"2026-01-14","contributionCount":0},{"date":"2026-01-15","contributionCount":0},{"date":"2026-01-16","contributionCount":0},{"date":"2026-01-17","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-18","contributionCount":0},{"date":"2026-01-19","contributionCount":0},{"date":"2026-01-20","contributionCount":0},{"date":"2026-01-21","contributionCount":0},{"date":"2026-01-22","contributionCount":0},{"date":"2026-01-23","contributionCount":0},{"date":"2026-01-24","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-25","contributionCount":0},{"date":"2026-01-26","contributionCount":0},{"date":"2026-01-27","contributionCount":0},{"date":"2026-01-28","contributionCount":0},{"date":"2026-01-29","contributionCount":0},{"date":"2026-01-30","contributionCount":0},{"date":"2026-01-31","contributionCount":1}]},{"contributionDays":[{"date":"2026-02-01","contributionCount":0},{"date":"2026-02-02","contributionCount":0},{"date":"2026-02-03","contributionCount":0},{"date":"2026-02-04","contributionCount":0},{"date":"2026-02-05","contributionCount":0},{"date":"2026-02-06","contributionCount":0},{"date":"2026-02-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-08","contributionCount":2},{"date":"2026-02-09","contributionCount":0},{"date":"2026-02-10","contributionCount":0},{"date":"2026-02-11","contributionCount":0},{"date":"2026-02-12","contributionCount":0},{"date":"2026-02-13","contributionCount":0},{"date":"2026-02-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-15","contributionCount":2},{"date":"2026-02-16","contributionCount":1},{"date":"2026-02-17","contributionCount":0},{"date":"2026-02-18","contributionCount":0},{"date":"2026-02-19","contributionCount":0},{"date":"2026-02-20","contributionCount":1},{"date":"2026-02-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-22","contributionCount":0},{"date":"2026-02-23","contributionCount":0},{"date":"2026-02-24","contributionCount":0},{"date":"2026-02-25","contributionCount":0},{"date":"2026-02-26","contributionCount":0},{"date":"2026-02-27","contributionCount":0},{"date":"2026-02-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-01","contributionCount":0},{"date":"2026-03-02","contributionCount":0},{"date":"2026-03-03","contributionCount":1},{"date":"2026-03-04","contributionCount":1},{"date":"2026-03-05","contributionCount":0},{"date":"2026-03-06","contributionCount":1},{"date":"2026-03-07","contributionCount":1}]},{"contributionDays":[{"date":"2026-03-08","contributionCount":0},{"date":"2026-03-09","contributionCount":0},{"date":"2026-03-10","contributionCount":0},{"date":"2026-03-11","contributionCount":0},{"date":"2026-03-12","contributionCount":0},{"date":"2026-03-13","contributionCount":0},{"date":"2026-03-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-15","contributionCount":0},{"date":"2026-03-16","contributionCount":0},{"date":"2026-03-17","contributionCount":0},{"date":"2026-03-18","contributionCount":0},{"date":"2026-03-19","contributionCount":0},{"date":"2026-03-20","contributionCount":1},{"date":"2026-03-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-22","contributionCount":0},{"date":"2026-03-23","contributionCount":1},{"date":"2026-03-24","contributionCount":3},{"date":"2026-03-25","contributionCount":0},{"date":"2026-03-26","contributionCount":0},{"date":"2026-03-27","contributionCount":0},{"date":"2026-03-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-29","contributionCount":0},{"date":"2026-03-30","contributionCount":0},{"date":"2026-03-31","contributionCount":0},{"date":"2026-04-01","contributionCount":0},{"date":"2026-04-02","contributionCount":0},{"date":"2026-04-03","contributionCount":0},{"date":"2026-04-04","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-05","contributionCount":0},{"date":"2026-04-06","contributionCount":0},{"date":"2026-04-07","contributionCount":0},{"date":"2026-04-08","contributionCount":0},{"date":"2026-04-09","contributionCount":0},{"date":"2026-04-10","contributionCount":0},{"date":"2026-04-11","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-12","contributionCount":0},{"date":"2026-04-13","contributionCount":0},{"date":"2026-04-14","contributionCount":0},{"date":"2026-04-15","contributionCount":0},{"date":"2026-04-16","contributionCount":0},{"date":"2026-04-17","contributionCount":0},{"date":"2026-04-18","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-19","contributionCount":0},{"date":"2026-04-20","contributionCount":0},{"date":"2026-04-21","contributionCount":0},{"date":"2026-04-22","contributionCount":0},{"date":"2026-04-23","contributionCount":0},{"date":"2026-04-24","contributionCount":0},{"date":"2026-04-25","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-26","contributionCount":0},{"date":"2026-04-27","contributionCount":0},{"date":"2026-04-28","contributionCount":0},{"date":"2026-04-29","contributionCount":0},{"date":"2026-04-30","contributionCount":0},{"date":"2026-05-01","contributionCount":0},{"date":"2026-05-02","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-03","contributionCount":0},{"date":"2026-05-04","contributionCount":0},{"date":"2026-05-05","contributionCount":0},{"date":"2026-05-06","contributionCount":0},{"date":"2026-05-07","contributionCount":0},{"date":"2026-05-08","contributionCount":0},{"date":"2026-05-09","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-10","contributionCount":0},{"date":"2026-05-11","contributionCount":0},{"date":"2026-05-12","contributionCount":0},{"date":"2026-05-13","contributionCount":0},{"date":"2026-05-14","contributionCount":0},{"date":"2026-05-15","contributionCount":0},{"date":"2026-05-16","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-17","contributionCount":0},{"date":"2026-05-18","contributionCount":0},{"date":"2026-05-19","contributionCount":0},{"date":"2026-05-20","contributionCount":0},{"date":"2026-05-21","contributionCount":0},{"date":"2026-05-22","contributionCount":0},{"date":"2026-05-23","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-24","contributionCount":0},{"date":"2026-05-25","contributionCount":0},{"date":"2026-05-26","contributionCount":0},{"date":"2026-05-27","contributionCount":0},{"date":"2026-05-28","contributionCount":0},{"date":"2026-05-29","contributionCount":0},{"date":"2026-05-30","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-31","contributionCount":0},{"date":"2026-06-01","contributionCount":0},{"date":"2026-06-02","contributionCount":0},{"date":"2026-06-03","contributionCount":0},{"date":"2026-06-04","contributionCount":0},{"date":"2026-06-05","contributionCount":0},{"date":"2026-06-06","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-07","contributionCount":0},{"date":"2026-06-08","contributionCount":0},{"date":"2026-06-09","contributionCount":0},{"date":"2026-06-10","contributionCount":0},{"date":"2026-06-11","contributionCount":0},{"date":"2026-06-12","contributionCount":0},{"date":"2026-06-13","contributionCount":3}]},{"contributionDays":[{"date":"2026-06-14","contributionCount":1},{"date":"2026-06-15","contributionCount":0},{"date":"2026-06-16","contributionCount":3},{"date":"2026-06-17","contributionCount":0},{"date":"2026-06-18","contributionCount":0},{"date":"2026-06-19","contributionCount":0},{"date":"2026-06-20","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-21","contributionCount":4},{"date":"2026-06-22","contributionCount":4},{"date":"2026-06-23","contributionCount":0},{"date":"2026-06-24","contributionCount":0},{"date":"2026-06-25","contributionCount":0},{"date":"2026-06-26","contributionCount":0},{"date":"2026-06-27","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-28","contributionCount":0},{"date":"2026-06-29","contributionCount":0},{"date":"2026-06-30","contributionCount":0},{"date":"2026-07-01","contributionCount":0},{"date":"2026-07-02","contributionCount":0},{"date":"2026-07-03","contributionCount":2},{"date":"2026-07-04","contributionCount":8}]},{"contributionDays":[{"date":"2026-07-05","contributionCount":0},{"date":"2026-07-06","contributionCount":0},{"date":"2026-07-07","contributionCount":0},{"date":"2026-07-08","contributionCount":0},{"date":"2026-07-09","contributionCount":0},{"date":"2026-07-10","contributionCount":0},{"date":"2026-07-11","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-12","contributionCount":0},{"date":"2026-07-13","contributionCount":0},{"date":"2026-07-14","contributionCount":0},{"date":"2026-07-15","contributionCount":0},{"date":"2026-07-16","contributionCount":0},{"date":"2026-07-17","contributionCount":0},{"date":"2026-07-18","contributionCount":5}]},{"contributionDays":[{"date":"2026-07-19","contributionCount":0},{"date":"2026-07-20","contributionCount":0},{"date":"2026-07-21","contributionCount":0},{"date":"2026-07-22","contributionCount":0},{"date":"2026-07-23","contributionCount":0},{"date":"2026-07-24","contributionCount":1},{"date":"2026-07-25","contributionCount":2}]},{"contributionDays":[{"date":"2026-07-26","contributionCount":0},{"date":"2026-07-27","contributionCount":0},{"date":"2026-07-28","contributionCount":0},{"date":"2026-07-29","contributionCount":0},{"date":"2026-07-30","contributionCount":0},{"date":"2026-07-31","contributionCount":0},{"date":"2026-08-01","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-02","contributionCount":0},{"date":"2026-08-03","contributionCount":0},{"date":"2026-08-04","contributionCount":0},{"date":"2026-08-05","contributionCount":0},{"date":"2026-08-06","contributionCount":0},{"date":"2026-08-07","contributionCount":0},{"date":"2026-08-08","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-09","contributionCount":0},{"date":"2026-08-10","contributionCount":0},{"date":"2026-08-11","contributionCount":0},{"date":"2026-08-12","contributionCount":0},{"date":"2026-08-13","contributionCount":0},{"date":"2026-08-14","contributionCount":0},{"date":"2026-08-15","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-16","contributionCount":0},{"date":"2026-08-17","contributionCount":0},{"date":"2026-08-18","contributionCount":0},{"date":"2026-08-19","contributionCount":0},{"date":"2026-08-20","contributionCount":0},{"date":"2026-08-21","contributionCount":0},{"date":"2026-08-22","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-23","contributionCount":0},{"date":"2026-08-24","contributionCount":0},{"date":"2026-08-25","contributionCount":0},{"date":"2026-08-26","contributionCount":0},{"date":"2026-08-27","contributionCount":0},{"date":"2026-08-28","contributionCount":0},{"date":"2026-08-29","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-30","contributionCount":0},{"date":"2026-08-31","contributionCount":0},{"date":"2026-09-01","contributionCount":0},{"date":"2026-09-02","contributionCount":0},{"date":"2026-09-03","contributionCount":0},{"date":"2026-09-04","contributionCount":0},{"date":"2026-09-05","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-06","contributionCount":0},{"date":"2026-09-07","contributionCount":0},{"date":"2026-09-08","contributionCount":0},{"date":"2026-09-09","contributionCount":0},{"date":"2026-09-10","contributionCount":0},{"date":"2026-09-11","contributionCount":0},{"date":"2026-09-12","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-13","contributionCount":0},{"date":"2026-09-14","contributionCount":0},{"date":"2026-09-15","contributionCount":0},{"date":"2026-09-16","contributionCount":0},{"date":"2026-09-17","contributionCount":0},{"date":"2026-09-18","contributionCount":0},{"date":"2026-09-19","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-20","contributionCount":0},{"date":"2026-09-21","contributionCount":0},{"date":"2026-09-22","contributionCount":0},{"date":"2026-09-23","contributionCount":0},{"date":"2026-09-24","contributionCount":0},{"date":"2026-09-25","contributionCount":0},{"date":"2026-09-26","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-27","contributionCount":0},{"date":"2026-09-28","contributionCount":4},{"date":"2026-09-29","contributionCount":0},{"date":"2026-09-30","contributionCount":0},{"date":"2026-10-01","contributionCount":0},{"date":"2026-10-02","contributionCount":0},{"date":"2026-10-03","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-04","contributionCount":0},{"date":"2026-10-05","contributionCount":2},{"date":"2026-10-06","contributionCount":2},{"date":"2026-10-07","contributionCount":0},{"date":"2026-10-08","contributionCount":0},{"date":"2026-10-09","contributionCount":2},{"date":"2026-10-10","contributionCount":8}]},{"contributionDays":[{"date":"2026-10-11","contributionCount":0},{"date":"2026-10-12","contributionCount":0},{"date":"2026-10-13","contributionCount":0},{"date":"2026-10-14","contributionCount":0},{"date":"2026-10-15","contributionCount":0},{"date":"2026-10-16","contributionCount":0},{"date":"2026-10-17","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-18","contributionCount":0},{"date":"2026-10-19","contributionCount":0},{"date":"2026-10-20","contributionCount":0},{"date":"2026-10-21","contributionCount":0},{"date":"2026-10-22","contributionCount":0},{"date":"2026-10-23","contributionCount":0},{"date":"2026-10-24","contributionCount":14}]},{"contributionDays":[{"date":"2026-10-25","contributionCount":9},{"date":"2026-10-26","contributionCount":2},{"date":"2026-10-27","contributionCount":0},{"date":"2026-10-28","contributionCount":0},{"date":"2026-10-29","contributionCount":0},{"date":"2026-10-30","contributionCount":0},{"date":"2026-10-31","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-01","contributionCount":4},{"date":"2026-11-02","contributionCount":6},{"date":"2026-11-03","contributionCount":4},{"date":"2026-11-04","contributionCount":5},{"date":"2026-11-05","contributionCount":3},{"date":"2026-11-06","contributionCount":11},{"date":"2026-11-07","contributionCount":19}]},{"contributionDays":[{"date":"2026-11-08","contributionCount":11},{"date":"2026-11-09","contributionCount":11},{"date":"2026-11-10","contributionCount":10},{"date":"2026-11-11","contributionCount":2},{"date":"2026-11-12","contributionCount":0},{"date":"2026-11-13","contributionCount":3},{"date":"2026-11-14","contributionCount":19}]},{"contributionDays":[{"date":"2026-11-15","contributionCount":4},{"date":"2026-11-16","contributionCount":6},{"date":"2026-11-17","contributionCount":0},{"date":"2026-11-18","contributionCount":4},{"date":"2026-11-19","contributionCount":14},{"date":"2026-11-20","contributionCount":16},{"date":"2026-11-21","contributionCount":18}]},{"contributionDays":[{"date":"2026-11-22","contributionCount":4},{"date":"2026-11-23","contributionCount":11},{"date":"2026-11-24","contributionCount":7},{"date":"2026-11-25","contributionCount":11},{"date":"2026-11-26","contributionCount":4},{"date":"2026-11-27","contributionCount":7},{"date":"2026-11-28","contributionCount":7}]},{"contributionDays":[{"date":"2026-11-29","contributionCount":4},{"date":"2026-11-30","contributionCount":4},{"date":"2026-12-01","contributionCount":4},{"date":"2026-12-02","contributionCount":14},{"date":"2026-12-03","contributionCount":4},{"date":"2026-12-04","contributionCount":16},{"date":"2026-12-05","contributionCount":11}]},{"contributionDays":[{"date":"2026-12-06","contributionCount":5},{"date":"2026-12-07","contributionCount":4},{"date":"2026-12-08","contributionCount":15},{"date":"2026-12-09","contributionCount":19},{"date":"2026-12-10","contributionCount":10},{"date":"2026-12-11","contributionCount":7},{"date":"2026-12-12","contributionCount":0}]},{"contributionDays":[{"date":"2026-12-13","contributionCount":0},{"date":"2026-12-14","contributionCount":3},{"date":"2026-12-15","contributionCount":0}]}]},"username":"salmanamn"};</script><script>window.gitskinsApiOrigin='https://gitskins.com';</script></head>
+  <body data-theme="dark" class="gitskins-profile-pending">
+    <script src="./profile-adapter.js?v=2"></script>
+    <div
+      class="_progress_3typo_2"
+      data-status="idle"
+      data-visible="false"
+      data-complete="false"
+    ></div>
+    <a
+      class="_hidden_1mhmf_2 _skip_j3vhn_12"
+      data-hidden="false"
+      data-show-on-focus="true"
+      href="#main-content"
+      >Skip to main content</a
+    >
+    <header class="_navbar_zzi78_2">
+      <a
+        data-navbar-item="true"
+        class="_logo_zzi78_27"
+        aria-label="Hamish Williams, Designer"
+        href="./index.html#intro"
+        ><svg
+          aria-hidden="true"
+          class="_monogram_1mxlb_2"
+          width="48"
+          height="29"
+          viewBox="0 0 48 29"
+        >
+          <defs>
+            <clipPath id=":R15ll:monogram-clip">
+              <path
+                d="M0 0h6.5a6 6 0 0 1 5.2 3.1L19.4 17l4-9L19 0h6.5a6 6 0 0 1 5.2 3.1L39.5 19 35 29 24.5 10 16 29 0 0Zm46.7 2.8A2 2 0 0 0 45 0h-7l5.5 10 3.2-7.2Z"
+              ></path>
+            </clipPath>
+          </defs>
+          <rect
+            clip-path="url(#:R15ll:monogram-clip)"
+            width="100%"
+            height="100%"
+          ></rect>
+          <g clip-path="url(#:R15ll:monogram-clip)">
+            <rect class="_highlight_1mxlb_7" width="100%" height="100%"></rect>
+          </g></svg></a
+      ><button
+        class="_button_1l2e3_2 _toggle_1lvbt_2"
+        data-icon-only="true"
+        aria-label="Menu"
+        aria-expanded="false"
+      >
+        <span class="_text_1l2e3_132"
+          ><div class="_inner_1lvbt_17">
+            <svg
+              aria-hidden="true"
+              class="_icon_1tdl1_2 _icon_1lvbt_25"
+              width="24"
+              height="24"
+              data-menu="true"
+              data-open="false"
+            >
+              <use
+                href="./assets/icons-DGlJMztt.svg#menu"
+              ></use></svg
+            ><svg
+              aria-hidden="true"
+              class="_icon_1tdl1_2 _icon_1lvbt_25"
+              width="24"
+              height="24"
+              data-close="true"
+              data-open="false"
+            >
+              <use
+                href="./assets/icons-DGlJMztt.svg#close"
+              ></use>
+            </svg></div
+        ></span>
+      </button>
+      <nav class="_nav_zzi78_2">
+        <div class="_navList_zzi78_51">
+          <a
+            data-navbar-item="true"
+            class="_navLink_zzi78_59"
+            aria-current=""
+            href="./index.html#project-1"
+            >Projects</a
+          ><a
+            data-navbar-item="true"
+            class="_navLink_zzi78_59"
+            aria-current=""
+            href="./index.html#details"
+            >Details</a
+          ><a
+            data-navbar-item="true"
+            class="_navLink_zzi78_59"
+            aria-current=""
+            href="/articles"
+            >Articles</a
+          ><a
+            data-navbar-item="true"
+            class="_navLink_zzi78_59"
+            aria-current=""
+            href="/contact"
+            >Contact</a
+          >
+        </div>
+        <div class="_navIcons_zzi78_102">
+          <a
+            data-navbar-item="true"
+            class="_navIconLink_zzi78_126"
+            aria-label="Bluesky"
+            href="https://bsky.app/profile/hamishw.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg
+              aria-hidden="true"
+              class="_icon_1tdl1_2 _navIcon_zzi78_102"
+              width="24"
+              height="24"
+            >
+              <use
+                href="./assets/icons-DGlJMztt.svg#bluesky"
+              ></use></svg></a
+          ><a
+            data-navbar-item="true"
+            class="_navIconLink_zzi78_126"
+            aria-label="Figma"
+            href="https://www.figma.com/@Hamish"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg
+              aria-hidden="true"
+              class="_icon_1tdl1_2 _navIcon_zzi78_102"
+              width="24"
+              height="24"
+            >
+              <use
+                href="./assets/icons-DGlJMztt.svg#figma"
+              ></use></svg></a
+          ><a
+            data-navbar-item="true"
+            class="_navIconLink_zzi78_126"
+            aria-label="Github"
+            href="https://github.com/HamishMW"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg
+              aria-hidden="true"
+              class="_icon_1tdl1_2 _navIcon_zzi78_102"
+              width="24"
+              height="24"
+            >
+              <use
+                href="./assets/icons-DGlJMztt.svg#github"
+              ></use></svg
+          ></a>
+        </div>
+      </nav>
+      <button
+        class="_button_1l2e3_2 _toggle_1phd7_2"
+        data-icon-only="true"
+        aria-label="Toggle theme"
+        data-navbar-item="true"
+      >
+        <span class="_text_1l2e3_132"
+          ><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38">
+            <defs>
+              <mask id=":Rlll:theme-toggle-mask">
+                <circle
+                  class="_circle_1phd7_29"
+                  data-mask="true"
+                  cx="19"
+                  cy="19"
+                  r="13"
+                ></circle>
+                <circle class="_mask_1phd7_54" cx="25" cy="14" r="9"></circle>
+              </mask>
+            </defs>
+            <path
+              class="_path_1phd7_72"
+              d="M19 3v7M19 35v-7M32.856 11l-6.062 3.5M5.144 27l6.062-3.5M5.144 11l6.062 3.5M32.856 27l-6.062-3.5"
+            ></path>
+            <circle
+              class="_circle_1phd7_29"
+              mask="url(#:Rlll:theme-toggle-mask)"
+              cx="19"
+              cy="19"
+              r="12"
+            ></circle></svg
+        ></span>
+      </button>
+    </header>
+    <main
+      id="main-content"
+      class="_container_j3vhn_2"
+      tabindex="-1"
+      data-loading="false"
+    >
+      <div class="_home_1e7fe_1">
+        <section
+          class="_section_cvvm4_2 _intro_x8c4c_1"
+          id="intro"
+          aria-labelledby="intro-title"
+          tabindex="-1"
+        >
+          <header class="_text_x8c4c_9">
+            <h1 class="_name_x8c4c_36" data-visible="false" id="intro-title">
+              <span class="_text_1v07c_2"
+                ><span class="_hidden_1mhmf_2" data-hidden="true"
+                  >Hamish Williams</span
+                ><span aria-hidden="true"></span
+              ></span>
+            </h1>
+            <h2
+              class="_heading_e2qtd_2 _title_x8c4c_74"
+              data-align="auto"
+              data-weight="medium"
+              data-level="0"
+            >
+              <span class="_hidden_1mhmf_2" data-hidden="true"
+                >Designer + Developer, Prototyper, Animator, Illustrator, and
+                Modder</span
+              ><span aria-hidden="true" class="_row_x8c4c_78"
+                ><span
+                  class="_word_x8c4c_107"
+                  data-status="exited"
+                  style="--delay: 200ms"
+                  >Designer</span
+                ><span class="_line_x8c4c_183" data-status="exited"></span
+              ></span>
+              <div class="_row_x8c4c_78">
+                <span
+                  aria-hidden="true"
+                  class="_word_x8c4c_107"
+                  data-plus="true"
+                  data-status="exited"
+                  style="--delay: 600ms"
+                  >Developer</span
+                >
+              </div>
+            </h2>
+          </header>
+          <a
+            class="_scrollIndicator_x8c4c_232"
+            data-status="exited"
+            data-hidden="false"
+            href="./index.html#project-1"
+            ><span class="_hidden_1mhmf_2" data-hidden="true"
+              >Scroll to projects</span
+            ></a
+          ><a
+            class="_mobileScrollIndicator_x8c4c_299"
+            data-status="exited"
+            data-hidden="false"
+            href="./index.html#project-1"
+            ><span class="_hidden_1mhmf_2" data-hidden="true"
+              >Scroll to projects</span
+            ><svg
+              aria-hidden="true"
+              stroke="currentColor"
+              width="43"
+              height="15"
+              viewBox="0 0 43 15"
+            >
+              <path
+                d="M1 1l20.5 12L42 1"
+                stroke-width="2"
+                fill="none"
+              ></path></svg
+          ></a>
+        </section>
+        <section
+          class="_section_cvvm4_2 _summary_1cfqm_1"
+          data-first="true"
+          aria-labelledby="project-1-title"
+          id="project-1"
+          tabindex="-1"
+        >
+          <div class="_content_1cfqm_35">
+            <div class="_details_1cfqm_65">
+              <div aria-hidden="true" class="_index_1cfqm_192">
+                <div
+                  class="_divider_ucnqf_2"
+                  style="
+                    --lineWidth: 100%;
+                    --lineHeight: 2px;
+                    --notchWidth: 64px;
+                    --notchHeight: 8px;
+                    --collapseDelay: 1000ms;
+                  "
+                >
+                  <div class="_line_ucnqf_8" data-collapsed="true"></div>
+                  <div
+                    class="_notch_ucnqf_30"
+                    data-collapsed="true"
+                    style="--collapseDelay: 1160ms"
+                  ></div>
+                </div>
+                <span class="_indexNumber_1cfqm_201" data-visible="false"
+                  >01</span
+                >
+              </div>
+              <h2
+                class="_heading_e2qtd_2 _title_1cfqm_222"
+                data-align="auto"
+                data-weight="medium"
+                data-level="3"
+                data-visible="false"
+                id="project-1-title"
+              >
+                Designing the future of education
+              </h2>
+              <p
+                class="_text_13dm1_2 _description_1cfqm_241"
+                data-align="auto"
+                data-size="m"
+                data-weight="auto"
+                data-visible="false"
+              >
+                Designing a platform to help educators build better online
+                courseware
+              </p>
+              <div class="_button_1cfqm_260" data-visible="false">
+                <a class="_button_1l2e3_2" href="/projects/smart-sparrow"
+                  ><span class="_text_1l2e3_132">View project</span
+                  ><svg
+                    aria-hidden="true"
+                    class="_icon_1tdl1_2 _icon_1l2e3_158"
+                    width="24"
+                    height="24"
+                    data-end="true"
+                    data-shift="true"
+                  >
+                    <use
+                      href="./assets/icons-DGlJMztt.svg#arrow-right"
+                    ></use></svg
+                ></a>
+              </div>
+            </div>
+            <div class="_preview_1cfqm_78">
+              <svg
+                type="project"
+                data-visible="false"
+                data-light="false"
+                style="--opacity: 100%"
+                class="_svg_1cfqm_151"
+                data-device="laptop"
+                viewBox="0 0 751 136"
+              >
+                <use
+                  href="./assets/katakana-DR-bVyLd.svg#katakana-project"
+                ></use>
+              </svg>
+              <div class="_model_1cfqm_88" data-device="laptop">
+                <div
+                  class="_loader_1o1zt_2 _loader_1cfqm_142"
+                  data-center="true"
+                  style="--width: 32px; --height: 4px"
+                  data-visible="false"
+                >
+                  <div class="_span_1o1zt_43"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="_section_cvvm4_2 _summary_1cfqm_1"
+          data-alternate="true"
+          data-first="false"
+          aria-labelledby="project-2-title"
+          id="project-2"
+          tabindex="-1"
+        >
+          <div class="_content_1cfqm_35">
+            <div class="_preview_1cfqm_78">
+              <svg
+                type="project"
+                data-visible="false"
+                data-light="false"
+                style="--opacity: 100%"
+                class="_svg_1cfqm_151"
+                data-device="phone"
+                viewBox="0 0 751 136"
+              >
+                <use
+                  href="./assets/katakana-DR-bVyLd.svg#katakana-project"
+                ></use>
+              </svg>
+              <div class="_model_1cfqm_88" data-device="phone">
+                <div
+                  class="_loader_1o1zt_2 _loader_1cfqm_142"
+                  data-center="true"
+                  style="--width: 32px; --height: 4px"
+                  data-visible="false"
+                >
+                  <div class="_span_1o1zt_43"></div>
+                </div>
+              </div>
+            </div>
+            <div class="_details_1cfqm_65">
+              <div aria-hidden="true" class="_index_1cfqm_192">
+                <div
+                  class="_divider_ucnqf_2"
+                  style="
+                    --lineWidth: 100%;
+                    --lineHeight: 2px;
+                    --notchWidth: 64px;
+                    --notchHeight: 8px;
+                    --collapseDelay: 1000ms;
+                  "
+                >
+                  <div class="_line_ucnqf_8" data-collapsed="true"></div>
+                  <div
+                    class="_notch_ucnqf_30"
+                    data-collapsed="true"
+                    style="--collapseDelay: 1160ms"
+                  ></div>
+                </div>
+                <span class="_indexNumber_1cfqm_201" data-visible="false"
+                  >02</span
+                >
+              </div>
+              <h2
+                class="_heading_e2qtd_2 _title_1cfqm_222"
+                data-align="auto"
+                data-weight="medium"
+                data-level="3"
+                data-visible="false"
+                id="project-2-title"
+              >
+                Video game progress tracking
+              </h2>
+              <p
+                class="_text_13dm1_2 _description_1cfqm_241"
+                data-align="auto"
+                data-size="m"
+                data-weight="auto"
+                data-visible="false"
+              >
+                Design and development for a video game tracking app built in
+                React Native
+              </p>
+              <div class="_button_1cfqm_260" data-visible="false">
+                <a
+                  class="_button_1l2e3_2"
+                  href="https://gamestack.hamishw.com"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><span class="_text_1l2e3_132">View website</span
+                  ><svg
+                    aria-hidden="true"
+                    class="_icon_1tdl1_2 _icon_1l2e3_158"
+                    width="24"
+                    height="24"
+                    data-end="true"
+                    data-shift="true"
+                  >
+                    <use
+                      href="./assets/icons-DGlJMztt.svg#arrow-right"
+                    ></use></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="_section_cvvm4_2 _summary_1cfqm_1"
+          data-first="false"
+          aria-labelledby="project-3-title"
+          id="project-3"
+          tabindex="-1"
+        >
+          <div class="_content_1cfqm_35">
+            <div class="_details_1cfqm_65">
+              <div aria-hidden="true" class="_index_1cfqm_192">
+                <div
+                  class="_divider_ucnqf_2"
+                  style="
+                    --lineWidth: 100%;
+                    --lineHeight: 2px;
+                    --notchWidth: 64px;
+                    --notchHeight: 8px;
+                    --collapseDelay: 1000ms;
+                  "
+                >
+                  <div class="_line_ucnqf_8" data-collapsed="true"></div>
+                  <div
+                    class="_notch_ucnqf_30"
+                    data-collapsed="true"
+                    style="--collapseDelay: 1160ms"
+                  ></div>
+                </div>
+                <span class="_indexNumber_1cfqm_201" data-visible="false"
+                  >03</span
+                >
+              </div>
+              <h2
+                class="_heading_e2qtd_2 _title_1cfqm_222"
+                data-align="auto"
+                data-weight="medium"
+                data-level="3"
+                data-visible="false"
+                id="project-3-title"
+              >
+                Biomedical image collaboration
+              </h2>
+              <p
+                class="_text_13dm1_2 _description_1cfqm_241"
+                data-align="auto"
+                data-size="m"
+                data-weight="auto"
+                data-visible="false"
+              >
+                Increasing the amount of collaboration in Slice, an app for
+                biomedical imaging
+              </p>
+              <div class="_button_1cfqm_260" data-visible="false">
+                <a class="_button_1l2e3_2" href="/projects/slice"
+                  ><span class="_text_1l2e3_132">View project</span
+                  ><svg
+                    aria-hidden="true"
+                    class="_icon_1tdl1_2 _icon_1l2e3_158"
+                    width="24"
+                    height="24"
+                    data-end="true"
+                    data-shift="true"
+                  >
+                    <use
+                      href="./assets/icons-DGlJMztt.svg#arrow-right"
+                    ></use></svg
+                ></a>
+              </div>
+            </div>
+            <div class="_preview_1cfqm_78">
+              <svg
+                type="project"
+                data-visible="false"
+                data-light="false"
+                style="--opacity: 100%"
+                class="_svg_1cfqm_151"
+                data-device="laptop"
+                viewBox="0 0 751 136"
+              >
+                <use
+                  href="./assets/katakana-DR-bVyLd.svg#katakana-project"
+                ></use>
+              </svg>
+              <div class="_model_1cfqm_88" data-device="laptop">
+                <div
+                  class="_loader_1o1zt_2 _loader_1cfqm_142"
+                  data-center="true"
+                  style="--width: 32px; --height: 4px"
+                  data-visible="false"
+                >
+                  <div class="_span_1o1zt_43"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="_section_cvvm4_2 _profile_s38cy_1"
+          id="details"
+          aria-labelledby="details-title"
+          tabindex="-1"
+        >
+          <div class="_content_s38cy_37">
+            <div class="_column_s38cy_50">
+              <h3
+                class="_heading_e2qtd_2 _title_s38cy_59"
+                data-align="auto"
+                data-weight="medium"
+                data-level="3"
+                data-visible="false"
+                id="details-title"
+              >
+                <span class="_text_1v07c_2"
+                  ><span class="_hidden_1mhmf_2" data-hidden="true"
+                    >Hi there</span
+                  ><span aria-hidden="true"></span
+                ></span>
+              </h3>
+              <p
+                class="_text_13dm1_2 _description_s38cy_70"
+                data-align="auto"
+                data-size="l"
+                data-weight="auto"
+                data-visible="false"
+              >
+                I’m Hamish, currently I live in Sydney working as a senior
+                product designer at<!-- -->
+                <a
+                  class="_link_1h1qj_2"
+                  rel="noreferrer noopener"
+                  href="https://www.qwilr.com"
+                  target="_blank"
+                  >Qwilr</a
+                >. My projects include UX design, UI animations, and icon
+                illustration. Being comfortable with code allows me to rapidly
+                prototype and validate experiences. If you’re interested in the
+                tools and software I use check out my
+                <a class="_link_1h1qj_2" href="/uses">uses page</a>.
+              </p>
+              <p
+                class="_text_13dm1_2 _description_s38cy_70"
+                data-align="auto"
+                data-size="l"
+                data-weight="auto"
+                data-visible="false"
+              >
+                In my spare time I like to practice Brazilian Jiu Jitsu, play
+                video games, and<!-- -->
+                <a class="_link_1h1qj_2" href="/projects/volkihar-knight"
+                  >make mods</a
+                >. I’m always down for hearing about new projects, so feel free
+                to drop me a line.
+              </p>
+              <a
+                class="_button_1l2e3_2 _button_s38cy_135"
+                data-secondary="true"
+                data-icon="send"
+                href="/contact"
+                data-visible="false"
+                ><svg
+                  aria-hidden="true"
+                  class="_icon_1tdl1_2 _icon_1l2e3_158"
+                  width="24"
+                  height="24"
+                  data-start="true"
+                >
+                  <use
+                    href="./assets/icons-DGlJMztt.svg#send"
+                  ></use></svg
+                ><span class="_text_1l2e3_132">Send me a message</span></a
+              >
+            </div>
+            <div class="_column_s38cy_50">
+              <div class="_tag_s38cy_80" aria-hidden="true">
+                <div
+                  class="_divider_ucnqf_2"
+                  style="
+                    --lineWidth: 100%;
+                    --lineHeight: 2px;
+                    --notchWidth: 64px;
+                    --notchHeight: 8px;
+                    --collapseDelay: 1000ms;
+                  "
+                >
+                  <div class="_line_ucnqf_8" data-collapsed="true"></div>
+                  <div
+                    class="_notch_ucnqf_30"
+                    data-collapsed="true"
+                    style="--collapseDelay: 1160ms"
+                  ></div>
+                </div>
+                <div class="_tagText_s38cy_93" data-visible="false">
+                  About me
+                </div>
+              </div>
+              <div class="_image_s38cy_114">
+                <div
+                  class="_image_4szht_2"
+                  data-visible="false"
+                  data-reveal="true"
+                  data-theme="dark"
+                  style="--delay: 100ms"
+                >
+                  <div
+                    class="_elementWrapper_4szht_49"
+                    data-reveal="true"
+                    data-visible="false"
+                    style="--delay: 1100ms"
+                  >
+                    <img
+                      class="_element_4szht_49"
+                      data-loaded="false"
+                      decoding="async"
+                      width="960"
+                      height="1280"
+                      alt="Me smiling like a goofball at the Qwilr office in Sydney"
+                      sizes="(max-width: 696px) 100vw, 480px"
+                    /><img
+                      aria-hidden="true"
+                      class="_placeholder_4szht_71"
+                      data-loaded="false"
+                      style="--delay: 100ms"
+                      src="./assets/profile-placeholder-DOgU6wR2.jpg"
+                      width="960"
+                      height="1280"
+                      decoding="async"
+                      loading="lazy"
+                      alt=""
+                      role="presentation"
+                    />
+                  </div>
+                </div>
+                <svg
+                  class="_svg_s38cy_119"
+                  data-visible="false"
+                  viewBox="0 0 136 766"
+                >
+                  <use
+                    href="./assets/katakana-DR-bVyLd.svg#katakana-profile"
+                  ></use>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="_footer_gmxrz_2">
+          <span
+            class="_text_13dm1_2"
+            data-align="center"
+            data-size="s"
+            data-weight="auto"
+            ><span class="_date_gmxrz_20">© 2026 Hamish Williams.</span
+            ><a
+              class="_link_1h1qj_2 _link_gmxrz_16"
+              data-secondary="true"
+              href="/humans.txt"
+              target="_self"
+              >Crafted by yours truly</a
+            ></span
+          >
+        </footer>
+      </div>
+    </main>
+    <script>
+      ((STORAGE_KEY2, restoreKey) => {
+        if (!window.history.state || !window.history.state.key) {
+          let key2 = Math.random().toString(32).slice(2);
+          window.history.replaceState(
+            {
+              key: key2,
+            },
+            "",
+          );
+        }
+        try {
+          let positions = JSON.parse(
+            sessionStorage.getItem(STORAGE_KEY2) || "{}",
+          );
+          let storedY = positions[restoreKey || window.history.state.key];
+          if (typeof storedY === "number") {
+            window.scrollTo(0, storedY);
+          }
+        } catch (error2) {
+          console.error(error2);
+          sessionStorage.removeItem(STORAGE_KEY2);
+        }
+      })("positions", null);
+    </script>
+    <link
+      rel="modulepreload"
+      href="./assets/manifest-499cf291.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/entry.client-BbSqk_uA.js?client-route=1"
+    /><link
+      rel="modulepreload"
+      href="./assets/jsx-runtime-DexIYAB0.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/components-D1Eb6D8q.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/heading-DTM8AKl4.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/index-DJbPTdxb.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/visually-hidden-DdtNGLrw.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/use-spring-C38MhOlx.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/decoder-text-BkWt9F-I.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/image-T3mYRZG2.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/error-DgWAMU_3.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/useScrollToHash-Drt5L94_.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/useWindowSize-mzNSXuUf.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/config-vRO-IgHB.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/root-CQlfWGTp.js?client-route=1"
+    /><link
+      rel="modulepreload"
+      href="./assets/slice-app-CvtkH059.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/spr-lesson-builder-dark-2npVmSdB.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/meta-3eZm5K2X.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/divider-R0j5LyzS.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/route-DsfoJsN6.js"
+    /><link
+      rel="modulepreload"
+      href="./assets/route-CkeDnMdL.js?client-route=1"
+    />
+    <script>
+      window.__remixContext = {
+        url: window.location.pathname,
+        // This preserved Remix build is served from a static index.html file.
+        // Using only the directory as the basename makes Remix interpret
+        // `index.html` as an application route and hydrate the valid homepage
+        // into its 404 boundary. Treat the static entry itself as the base so
+        // the root route remains matched in both embedded and full-page views.
+        basename: window.location.pathname.endsWith("/index.html")
+          ? window.location.pathname
+          : "/portfolio-templates/motion-studio/original",
+        state: {
+          loaderData: {
+            root: { canonicalUrl: "https://hamishw.com", theme: "dark" },
+            "routes/home/route": null,
+          },
+          actionData: null,
+          errors: null,
+        },
+        future: {
+          v3_fetcherPersist: false,
+          v3_relativeSplatPath: false,
+          v3_throwAbortReason: false,
+        },
+        isSpaMode: false,
+      };
+    </script>
+    <script src="./motion-redesign.js?v=1" defer></script>
+    <!--
+      Keep the source portfolio's complete server-rendered homepage as the
+      standalone runtime. Its compiled Remix client assumes it is deployed at
+      the domain root and requests route assets from /assets; hydrating it from
+      this static template path replaces the valid page with a 404/error
+      boundary. profile-adapter.js supplies the runtime personalization without
+      changing the original composition.
+    -->
+  </body>
+</html>
